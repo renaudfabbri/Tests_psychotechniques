@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1F2433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Quiz — Tests psychotechniques</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F2433; --ink2:#3A4151; --muted:#6B7280; --line:#E7E2D8;
+  --bg:#F4F1EB; --paper:#FFFFFF; --soft:#FAF8F3;
+  --mat:#4338CA; --car:#0E7C66; --cre:#B45309; --ser:#BE185D;
+  --matl:#EEEDFB; --carl:#E5F3EF; --crel:#FBF0E2; --serl:#FCE7F0;
+  --ok:#15803D; --okl:#E8F5EC; --ko:#B91C1C; --kol:#FBEBEA;
+  --r:16px; --sh:0 8px 30px rgba(31,36,51,.08); --sh2:0 2px 10px rgba(31,36,51,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16.5px;padding-bottom:48px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+header{padding:26px 0 18px;text-align:center}
+header .kick{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header h1{font-size:30px;margin:6px 0 2px;font-weight:800}
+header .sub{color:var(--muted);font-size:14.5px}
+.prog-wrap{display:none;position:sticky;top:0;z-index:40;background:var(--bg);padding:10px 0 8px}
+.prog-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.prog-track{height:7px;background:#E7E2D8;border-radius:99px;overflow:hidden}
+.prog-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mat),var(--ser));transition:width .35s ease}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px;margin:14px 0}
+.btn{display:inline-block;border:none;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--ink);color:#fff;box-shadow:var(--sh2);transition:transform .08s ease,opacity .2s}
+.btn:active{transform:translateY(1px)}
+.btn.block{display:block;width:100%}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.home-hero{text-align:center;padding:8px 0 4px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.badge{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:99px;display:inline-block}
+.field{margin:20px 0 6px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+.field input{width:100%;padding:14px 16px;font-size:16px;font-family:inherit;border-radius:12px;border:1.5px solid var(--line);background:var(--soft)}
+.field input:focus{outline:none;border-color:var(--mat)}
+.err{display:none;color:var(--ko);font-size:13.5px;margin-top:7px;font-weight:600}
+.note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:12px}
+.intro-banner{padding:22px 22px 20px;color:#fff;box-shadow:var(--sh)}
+.intro-banner .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.92;font-weight:600}
+.intro-banner h2{font-size:27px;margin-top:4px;color:#fff}
+.principle{list-style:none;padding:0;margin:6px 0 0}
+.principle li{margin:9px 0;font-size:15.5px;color:var(--ink2)}
+.principle li.lead{color:var(--ink);font-size:16px}
+.principle li.head{font-weight:700;color:var(--ink);margin-top:14px;font-size:14px}
+.example-box{background:var(--soft);border:1px dashed var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.example-box .exlab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:12px}
+.example-note{font-size:14.5px;color:var(--ink2);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.chip{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px}
+.lvl{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.qtitle{font-size:18.5px;font-weight:700;margin:12px 0 4px;font-family:'Playfair Display',serif}
+.stem{display:flex;justify-content:center;margin:18px 0 6px}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opts.g4{grid-template-columns:repeat(2,1fr)}
+.opts.txt{grid-template-columns:repeat(2,1fr)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;color:var(--ink);transition:border-color .15s,background .15s;min-height:66px}
+.opt:hover{border-color:#cfc9bd}
+.opt .ltr{flex:0 0 28px;height:28px;border-radius:8px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .ocontent{flex:1;display:flex;align-items:center;justify-content:center}
+.opt.txtopt .ocontent{font-weight:700;font-size:22px;letter-spacing:.08em}
+.opt.ok,.opt.show-ok{border-color:var(--ok);background:var(--okl)}
+.opt.ok .ltr,.opt.show-ok .ltr{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.ko{border-color:var(--ko);background:var(--kol)}
+.opt.ko .ltr{background:var(--ko);color:#fff;border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:16px;border-radius:14px;padding:15px 16px;font-size:15px}
+.fb.on{display:block;animation:up .25s ease}
+.fb.ok{background:var(--okl);border:1px solid #BFE3CB}
+.fb.ko{background:var(--kol);border:1px solid #F2C9C6}
+.fb .ttl{font-weight:700;display:block;margin-bottom:3px}
+.fb.ok .ttl{color:var(--ok)} .fb.ko .ttl{color:var(--ko)}
+.nxt{display:none;margin-top:16px}
+.nxt.on{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);width:258px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.mcell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-right:1.5px solid #d9d4c9;border-bottom:1.5px solid #d9d4c9;padding:7px}
+.mcell:nth-child(3n){border-right:none}
+.mcell:nth-child(n+7){border-bottom:none}
+.mcell.qc{background:repeating-linear-gradient(45deg,#fff,#fff 7px,#f3f0ea 7px,#f3f0ea 14px)}
+.mcell.hi{background:var(--okl)}
+.cellsvg{width:100%;height:100%;display:block}
+.optcell{width:60px;height:60px}
+.cardgrid{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cardrow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.pcard{width:62px;height:88px}
+.pcard.opt-c{width:52px;height:74px}
+.hiwrap{border:2px solid var(--ok);border-radius:9px;padding:3px;background:var(--okl)}
+.carre{display:flex;flex-direction:column;gap:9px;align-items:center}
+.carre .baseline{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.crow{display:flex;align-items:center;gap:14px}
+.cdigits{display:flex;gap:6px}
+.cdig{width:38px;height:42px;border:1.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;background:#fff}
+.cclue{font-size:13.5px;color:var(--ink2);font-style:italic;max-width:240px}
+.csol{display:flex;gap:6px;margin-top:6px}
+.csolbox{width:38px;height:42px;border:1.5px dashed #b9b2a4;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.csolbox.fill{border-style:solid;border-color:var(--ok);background:var(--okl);color:var(--ok)}
+.arrowdown{color:var(--muted);font-size:12.5px;margin-top:2px}
+.frames{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.frame{width:64px;height:64px;border:2px solid var(--ink);border-radius:9px;background:#fff;padding:5px}
+.frame.rev{border-color:var(--ok);background:var(--okl)}
+.fsep{color:var(--muted);font-size:18px;font-weight:700}
+.seqbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center}
+.seqterm{min-width:48px;height:54px;padding:0 10px;border:1.5px solid var(--line);border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:23px;letter-spacing:.03em}
+.seqterm.qterm{border:1.5px dashed #b9b2a4;color:var(--ser);background:#fff}
+.score-big{text-align:center;padding:6px 0 2px}
+.score-big .pct{font-size:54px;font-weight:800;font-family:'Playfair Display',serif;line-height:1}
+.score-big .frac{color:var(--muted);font-weight:600;margin-top:4px}
+.verdict{text-align:center;font-size:15.5px;color:var(--ink2);margin:10px 0 4px;padding:0 6px}
+.thm{margin:14px 0}
+.thm-row{display:flex;align-items:center;gap:10px;margin:11px 0}
+.thm-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex:0 0 auto}
+.thm-main{flex:1}
+.thm-name{font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.thm-track{height:8px;background:#ECE7DD;border-radius:99px;overflow:hidden;margin-top:5px}
+.thm-fill{height:100%;border-radius:99px}
+.footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="prog-wrap" id="prog-wrap"><div class="wrap">
+  <div class="prog-top"><span id="prog-txt">Question 1 / 20</span><span id="prog-pct">0 %</span></div>
+  <div class="prog-track"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+</div></div>
+<header><div class="wrap">
+  <div class="kick">Concours paramédicaux · Entraînement</div>
+  <h1>Tests psychotechniques</h1>
+  <div class="sub">Matrices · Cartes à jouer · Carrés logiques · Séries</div>
+</div></header>
+<main class="wrap">
+  <div id="s-home"></div>
+  <div id="s-intro" style="display:none"></div>
+  <div id="s-question" style="display:none"></div>
+  <div id="s-results" style="display:none"></div>
+</main>
+<script>
+var EMAIL = "r.fabbri@fjt-tarbes.fr";
+var STAR = "50.0,16.0 58.2,38.7 82.3,39.5 63.3,54.3 70.0,77.5 50.0,64.0 30.0,77.5 36.7,54.3 17.7,39.5 41.8,38.7";
+var INTROS = [{"t": "mat", "title": "Les Matrices", "tag": "Thème 1 / 4", "principle": ["Une matrice est une grille de <b>9 cases</b> : 8 contiennent des figures rangées selon une logique, la 9ᵉ est vide. Trouvez la logique — elle peut se lire <b>horizontalement ET verticalement</b> — puis choisissez la figure qui complète la case manquante.", "<u>Quatre grandes familles :</u>", "<b>Déplacements</b> — un élément tourne ou progresse dans une direction.", "<b>Transformations</b> — les éléments changent en nombre, couleur, taille ou forme.", "<b>Répartitions</b> — chaque forme (ou couleur) apparaît une seule fois par ligne et par colonne.", "<b>Superpositions</b> — les cases se combinent comme des calques posés l'un sur l'autre."], "ex": {"kind": "matrix", "grid": [{"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}], "hi": 8}, "exnote": "<b>Répartition.</b> Chaque ligne et chaque colonne contient un rond, un carré et un triangle. La 3ᵉ ligne possède déjà le triangle et le rond : la case manquante est donc un <b>carré</b>."}, {"t": "car", "title": "Les Cartes à jouer", "tag": "Thème 2 / 4", "principle": ["Des cartes sont disposées selon une logique ; l'une est <b>retournée</b> (face cachée). Retrouvez sa <b>valeur</b> ET sa <b>couleur</b> — ici « couleur » = ♣ trèfle, ♦ carreau, ♥ cœur, ♠ pique.", "<u>Bon à savoir :</u> les figures Valet / Dame / Roi ne sont pas utilisées. Les valeurs vont de l'As (1) au 10 ; une série en boucle repart à l'As après le 10. Cherchez d'abord la valeur, puis la couleur (presque toujours indépendantes).", "<u>Trois familles :</u>", "<b>Séries</b> — la valeur et/ou l'enseigne suivent une progression.", "<b>Répartitions</b> — raisonnement proche des matrices.", "<b>Opérations</b> — on compare la somme, la différence ou la moyenne des valeurs entre rangées ou colonnes."], "ex": {"kind": "cards", "layout": [[{"v": 3, "s": "H"}, {"v": 4, "s": "H"}, {"v": 5, "s": "H"}, {"v": 6, "s": "H", "hi": true}]]}, "exnote": "<b>Série.</b> Les valeurs montent de 1 (3, 4, 5…) et toutes les cartes sont des <b>cœurs</b>. La carte cachée est donc le <b>6 de cœur</b>."}, {"t": "cre", "title": "Les Carrés logiques", "tag": "Thème 3 / 4", "principle": ["On cherche une <b>séquence de chiffres</b> (les cases-réponses) à partir d'un carré de chiffres et d'<b>indices</b> qui comparent chaque rangée à la solution :", "« <b>Aucun chiffre en commun</b> » — aucun chiffre de la rangée n'est dans la solution.", "« … <b>bien placé(s)</b> » — ce(s) chiffre(s) sont dans la solution ET à la bonne position (aucun n'est mal placé).", "« … <b>mal placé(s)</b> » — ce(s) chiffre(s) sont dans la solution mais à une autre position.", "La solution est <b>unique</b> et n'utilise que des chiffres différents.", "<u>Notation conseillée :</u> <b>barrez</b> un chiffre exclu, <b>soulignez</b> un chiffre mal placé, <b>encerclez</b> un chiffre bien placé, puis procédez par déductions successives."], "ex": {"kind": "carre", "base": null, "rows": [["9", "2", "7"], ["2", "5", "8"], ["3", "9", "6"]], "clues": ["Aucun chiffre en commun", "2 chiffres communs, bien placés", "1 chiffre commun, mal placé"], "sol": ["6", "5", "8"]}, "exnote": "« 9 2 7 » → on <b>barre</b> 9, 2 et 7. « 2 5 8 » a 2 chiffres bien placés : ce sont <b>5</b> (2ᵉ) et <b>8</b> (3ᵉ). « 3 9 6 » a 1 chiffre mal placé : le <b>6</b>, qui ne peut aller qu'en 1ʳᵉ position. Solution : <b>6 5 8</b>."}, {"t": "ser", "title": "Les Séries", "tag": "Thème 4 / 4", "principle": ["Une série (ou <i>suite</i>) est une succession de figures, de nombres ou de lettres qui évoluent <b>régulièrement</b>. Trouvez la règle, puis choisissez l'élément qui prolonge la série.", "<b>Déplacements</b> — un élément se déplace (horizontal, vertical, circulaire…). Convention : un élément qui sort d'un côté réapparaît du côté opposé.", "<b>Transformations</b> — nombre, couleur, taille ou forme ; parfois l'alphabet ou les chiffres.", "<b>Séries mixtes</b> — déplacement ET transformation à la fois : tenez compte de tous les changements.", "<u>Astuce (suites de nombres) :</u> notez l'écart entre chaque terme (+3, ×2, −1…) ; la règle apparaît souvent d'elle-même."], "ex": {"kind": "series-g", "frames": [{"k": "pos", "d": ["TL"]}, {"k": "pos", "d": ["TR"]}, {"k": "pos", "d": ["BR"]}, {"_reveal": true, "k": "pos", "d": ["BL"]}]}, "exnote": "<b>Déplacement.</b> Le point tourne dans le sens des aiguilles d'une montre autour du carré. Après le coin <b>bas-droite</b>, il passe au coin <b>bas-gauche</b>."}];
+var QUESTIONS = [{"th": 0, "kind": "matrix", "lvl": "Débutant", "grid": [{"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "q"}], "opts": [{"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "star", "f": "k", "r": 0}], "a": 2, "e": "<b>Répartition.</b> Chaque ligne et chaque colonne contient un rond, un carré et un triangle. La ligne 3 a déjà le triangle et le rond → il manque le <b>carré</b>."}, {"th": 0, "kind": "matrix", "lvl": "Facile", "grid": [{"k": "dots", "n": 1}, {"k": "dots", "n": 2}, {"k": "dots", "n": 3}, {"k": "dots", "n": 2}, {"k": "dots", "n": 3}, {"k": "dots", "n": 4}, {"k": "dots", "n": 3}, {"k": "dots", "n": 4}, {"k": "q"}], "opts": [{"k": "dots", "n": 5}, {"k": "dots", "n": 4}, {"k": "dots", "n": 6}, {"k": "dots", "n": 3}], "a": 0, "e": "<b>Transformation.</b> Le nombre de points augmente de 1 vers la droite et vers le bas. Après 4, on attend <b>5 points</b>."}, {"th": 0, "kind": "matrix", "lvl": "Facile +", "grid": [{"k": "arrow", "r": 0}, {"k": "arrow", "r": 45}, {"k": "arrow", "r": 90}, {"k": "arrow", "r": 135}, {"k": "arrow", "r": 180}, {"k": "arrow", "r": 225}, {"k": "arrow", "r": 270}, {"k": "arrow", "r": 315}, {"k": "q"}], "opts": [{"k": "arrow", "r": 45}, {"k": "arrow", "r": 180}, {"k": "arrow", "r": 315}, {"k": "arrow", "r": 0}], "a": 3, "e": "<b>Déplacement.</b> La flèche tourne de 45° dans le sens horaire à chaque case. Après 315°, elle revient vers le <b>haut</b> (360° = 0°)."}, {"th": 0, "kind": "matrix", "lvl": "Moyen", "grid": [{"k": "shape", "s": "circle", "f": "w", "r": 0}, {"k": "shape", "s": "square", "f": "g", "r": 0}, {"k": "shape", "s": "triangle", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "triangle", "f": "w", "r": 0}, {"k": "shape", "s": "circle", "f": "g", "r": 0}, {"k": "shape", "s": "triangle", "f": "g", "r": 0}, {"k": "shape", "s": "circle", "f": "k", "r": 0}, {"k": "q"}], "opts": [{"k": "shape", "s": "square", "f": "k", "r": 0}, {"k": "shape", "s": "square", "f": "w", "r": 0}, {"k": "shape", "s": "circle", "f": "w", "r": 0}, {"k": "shape", "s": "triangle", "f": "w", "r": 0}], "a": 1, "e": "<b>Double répartition.</b> Chaque ligne/colonne contient les 3 formes ET les 3 teintes (blanc, gris, noir). Il manque la forme <b>carré</b> en teinte <b>blanche</b>."}, {"th": 0, "kind": "matrix", "lvl": "Moyen +", "grid": [{"k": "pos", "d": ["TL"]}, {"k": "pos", "d": ["BR"]}, {"k": "pos", "d": ["TL", "BR"]}, {"k": "pos", "d": ["TL", "TR"]}, {"k": "pos", "d": ["BL"]}, {"k": "pos", "d": ["TL", "TR", "BL"]}, {"k": "pos", "d": ["TR"]}, {"k": "pos", "d": ["TL", "BR"]}, {"k": "q"}], "opts": [{"k": "pos", "d": ["TL", "BR"]}, {"k": "pos", "d": ["TR", "BR"]}, {"k": "pos", "d": ["TL", "TR", "BR"]}, {"k": "pos", "d": ["TL", "TR", "BL", "BR"]}], "a": 2, "e": "<b>Superposition.</b> La 3ᵉ colonne réunit les points des deux premières. {haut-droite} + {haut-gauche, bas-droite} = points en <b>haut-gauche, haut-droite et bas-droite</b>."}, {"th": 1, "kind": "cards", "lvl": "Débutant", "layout": [[{"v": 3, "s": "H"}, {"v": 4, "s": "H"}, {"v": 5, "s": "H"}, {"down": true}]], "opts": [{"v": 6, "s": "H"}, {"v": 6, "s": "S"}, {"v": 5, "s": "H"}, {"v": 7, "s": "H"}], "a": 0, "e": "Les valeurs montent de 1 (3, 4, 5…) et toutes les cartes sont des cœurs → <b>6 de cœur</b>."}, {"th": 1, "kind": "cards", "lvl": "Facile", "layout": [[{"v": 2, "s": "S"}, {"v": 4, "s": "H"}, {"v": 6, "s": "S"}, {"v": 8, "s": "H"}, {"down": true}]], "opts": [{"v": 10, "s": "H"}, {"v": 9, "s": "S"}, {"v": 2, "s": "S"}, {"v": 10, "s": "S"}], "a": 3, "e": "Valeurs +2 (2, 4, 6, 8, 10) et l'enseigne alterne pique / cœur. Après 8♥ vient <b>10 de pique</b>."}, {"th": 1, "kind": "cards", "lvl": "Facile +", "layout": [[{"v": 2, "s": "D"}, {"v": 5, "s": "D"}, {"v": 4, "s": "D"}, {"v": 7, "s": "D"}, {"v": 6, "s": "D"}, {"down": true}]], "opts": [{"v": 5, "s": "D"}, {"v": 9, "s": "D"}, {"v": 9, "s": "S"}, {"v": 3, "s": "D"}], "a": 1, "e": "Les écarts alternent +3 puis −1 (2→5→4→7→6…). Après un −1, on applique +3 → <b>9 de carreau</b> (toutes carreau)."}, {"th": 1, "kind": "cards", "lvl": "Moyen", "layout": [[{"v": 3, "s": "S"}, {"v": 4, "s": "H"}, {"v": 7, "s": "D"}], [{"v": 1, "s": "S"}, {"v": 5, "s": "H"}, {"v": 6, "s": "D"}], [{"v": 4, "s": "S"}, {"v": 2, "s": "H"}, {"down": true}]], "opts": [{"v": 8, "s": "D"}, {"v": 6, "s": "S"}, {"v": 6, "s": "D"}, {"v": 7, "s": "D"}], "a": 2, "e": "<b>Opération.</b> Dans chaque ligne, la 3ᵉ carte = somme des deux premières (3+4=7 ; 1+5=6). Donc 4+2 = 6, en carreau (3ᵉ colonne) → <b>6 de carreau</b>."}, {"th": 1, "kind": "cards", "lvl": "Moyen +", "layout": [[{"v": 5, "s": "S"}, {"v": 6, "s": "H"}, {"v": 4, "s": "D"}], [{"v": 7, "s": "S"}, {"v": 2, "s": "H"}, {"v": 6, "s": "D"}], [{"v": 8, "s": "S"}, {"v": 3, "s": "H"}, {"down": true}]], "opts": [{"v": 4, "s": "D"}, {"v": 5, "s": "D"}, {"v": 4, "s": "S"}, {"v": 6, "s": "D"}], "a": 0, "e": "<b>Opération.</b> Chaque ligne totalise 15 (5+6+4 ; 7+2+6). Pour la 3ᵉ ligne : 15 − 8 − 3 = 4, en carreau → <b>4 de carreau</b>."}, {"th": 2, "kind": "carre", "lvl": "Débutant", "base": ["1", "2", "4", "5", "6", "9"], "rows": ["25", "65", "91"], "clues": ["1 chiffre commun, mal placé", "Aucun chiffre en commun", "Aucun chiffre en commun"], "opts": ["2 4", "4 2", "4 5", "1 2"], "a": 1, "e": "<b>Solution : 4 2.</b> « 6 5 » et « 9 1 » n'ont aucun chiffre commun : on barre 6, 5, 9 et 1. Il ne reste que 4 et 2. « 2 5 » a 1 chiffre mal placé (le 2) : le 2 n'est donc pas en 1ʳᵉ position. Solution : 4 2."}, {"th": 2, "kind": "carre", "lvl": "Facile", "base": ["1", "2", "4", "5", "6", "9"], "rows": ["16", "64"], "clues": ["1 chiffre commun, mal placé", "1 chiffre commun, mal placé"], "opts": ["1 4", "4 6", "2 1", "4 1"], "a": 3, "e": "<b>Solution : 4 1.</b> « 1 6 » a 1 chiffre mal placé et « 6 4 » aussi. Le 6 devrait être mal placé dans ses deux positions : impossible, donc 6 est exclu. Restent 1 (mal placé en col 1 → col 2) et 4 (mal placé en col 2 → col 1). Solution : 4 1."}, {"th": 2, "kind": "carre", "lvl": "Facile +", "base": ["1", "3", "4", "6", "7", "8"], "rows": ["814", "741", "486"], "clues": ["1 chiffre commun, mal placé", "1 chiffre commun, mal placé", "2 chiffres communs, mal placés"], "opts": ["6 7 8", "8 7 6", "6 8 7", "7 6 8"], "a": 0, "e": "<b>Solution : 6 7 8.</b> En croisant les indices, les chiffres 6, 7 et 8 sont retenus, tous mal placés dans les rangées données. Une seule disposition respecte les trois indices : 6 7 8."}, {"th": 2, "kind": "carre", "lvl": "Moyen", "base": ["2", "3", "5", "7", "8", "9"], "rows": ["397", "279", "952", "389"], "clues": ["1 chiffre commun, mal placé", "1 chiffre commun, mal placé", "1 chiffre commun, bien placé", "1 chiffre commun, mal placé"], "opts": ["5 7 8", "8 5 7", "7 5 8", "7 8 5"], "a": 2, "e": "<b>Solution : 7 5 8.</b> « 9 5 2 » a 1 chiffre BIEN placé : c'est le 5 en 2ᵉ position. Les autres indices placent 7 puis 8. Seule séquence compatible : 7 5 8."}, {"th": 2, "kind": "carre", "lvl": "Moyen +", "base": ["1", "2", "3", "5", "6", "7"], "rows": ["357", "275", "653", "561"], "clues": ["2 chiffres communs, mal placés", "1 chiffre commun, mal placé", "2 chiffres communs, mal placés", "1 chiffre commun, mal placé"], "opts": ["3 7 6", "7 3 6", "6 3 7", "7 6 3"], "a": 1, "e": "<b>Solution : 7 3 6.</b> Les chiffres retenus sont 7, 3 et 6 (jamais bien placés dans les rangées proposées). En testant les positions interdites par chaque indice, une seule séquence subsiste : 7 3 6."}, {"th": 3, "kind": "series-g", "lvl": "Débutant", "frames": [{"k": "pos", "d": ["TR"]}, {"k": "pos", "d": ["BR"]}, {"k": "pos", "d": ["BL"]}, {"k": "q"}], "opts": [{"k": "pos", "d": ["TR"]}, {"k": "pos", "d": ["BR"]}, {"k": "pos", "d": ["BL"]}, {"k": "pos", "d": ["TL"]}], "a": 3, "e": "<b>Déplacement.</b> Le point tourne dans le sens horaire. Après le coin bas-gauche, il revient en <b>haut-gauche</b>."}, {"th": 3, "kind": "series-n", "lvl": "Facile", "seq": ["2", "5", "8", "11", "?"], "opts": ["14", "13", "15", "12"], "a": 0, "e": "<b>Suite numérique.</b> On ajoute 3 à chaque fois (2, 5, 8, 11). 11 + 3 = <b>14</b>."}, {"th": 3, "kind": "series-n", "lvl": "Facile +", "seq": ["C", "E", "G", "I", "?"], "opts": ["J", "L", "K", "M"], "a": 2, "e": "<b>Suite alphabétique.</b> On saute une lettre (+2) à chaque fois (C, E, G, I). Après I vient <b>K</b>."}, {"th": 3, "kind": "series-n", "lvl": "Moyen", "seq": ["1", "2", "4", "7", "11", "?"], "opts": ["15", "16", "17", "14"], "a": 1, "e": "<b>Écarts croissants.</b> +1, +2, +3, +4… (1, 2, 4, 7, 11). Le prochain écart est +5 → 11 + 5 = <b>16</b>."}, {"th": 3, "kind": "series-n", "lvl": "Moyen +", "seq": ["5", "6", "12", "13", "26", "?"], "opts": ["52", "25", "39", "27"], "a": 3, "e": "<b>Série mixte.</b> La règle alterne +1 puis ×2 (5→6→12→13→26). Après un ×2 vient un +1 → 26 + 1 = <b>27</b>."}];
+
+var THEME = { 0:{k:'mat',name:'Les Matrices',ic:'▦'}, 1:{k:'car',name:'Les Cartes à jouer',ic:'♠'},
+              2:{k:'cre',name:'Les Carrés logiques',ic:'#'}, 3:{k:'ser',name:'Les Séries',ic:'∿'} };
+var COL = {mat:'var(--mat)',car:'var(--car)',cre:'var(--cre)',ser:'var(--ser)'};
+var COLL= {mat:'var(--matl)',car:'var(--carl)',cre:'var(--crel)',ser:'var(--serl)'};
+
+var appName="", score=0, answered=false;
+var themeScores=[0,0,0,0];
+var STEPS=[], cur=0;
+for(var t=0;t<4;t++){ STEPS.push({intro:t}); for(var k=0;k<QUESTIONS.length;k++){ if(QUESTIONS[k].th===t) STEPS.push({q:k}); } }
+var TOTAL=QUESTIONS.length;
+
+function el(id){return document.getElementById(id);}
+function showScreen(id){
+  ['s-home','s-intro','s-question','s-results'].forEach(function(s){el(s).style.display='none';});
+  el(id).style.display='block';
+  el('prog-wrap').style.display=(id==='s-question')?'block':'none';
+  window.scrollTo(0,0);
+}
+
+function cellSVG(c){
+  if(!c||c.k==='q'){
+    return '<svg viewBox="0 0 100 100" class="cellsvg"><text x="50" y="54" text-anchor="middle" dominant-baseline="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="46" fill="#c3bcae">?</text></svg>';
+  }
+  var inner='';
+  if(c.k==='shape') inner=shapeSVG(c.s,c.f,c.r||0);
+  else if(c.k==='dots') inner=dotsSVG(c.n);
+  else if(c.k==='arrow') inner=arrowSVG(c.r||0);
+  else if(c.k==='pos') inner=posSVG(c.d||[]);
+  return '<svg viewBox="0 0 100 100" class="cellsvg" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>';
+}
+function fillOf(f){ return f==='w'?'#ffffff':(f==='g'?'#9aa6b2':'#2b3440'); }
+function shapeSVG(s,f,r){
+  var fill=fillOf(f), st='#2b3440', sw=4.5, t=' transform="rotate('+r+' 50 50)"';
+  if(s==='circle') return '<circle cx="50" cy="50" r="30" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"'+t+'/>';
+  if(s==='square') return '<rect x="22" y="22" width="56" height="56" rx="5" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"'+t+'/>';
+  if(s==='triangle') return '<polygon points="50,18 82,80 18,80" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'" stroke-linejoin="round"'+t+'/>';
+  if(s==='star') return '<polygon points="'+STAR+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'" stroke-linejoin="round"'+t+'/>';
+  return '';
+}
+function dotsSVG(n){
+  var P={1:[[50,50]],2:[[34,50],[66,50]],3:[[27,50],[50,50],[73,50]],
+    4:[[34,34],[66,34],[34,66],[66,66]],5:[[32,32],[68,32],[50,50],[32,68],[68,68]],
+    6:[[33,28],[67,28],[33,50],[67,50],[33,72],[67,72]]};
+  var pts=P[n]||[], s='';
+  for(var i=0;i<pts.length;i++) s+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="8.5" fill="#2b3440"/>';
+  return s;
+}
+function arrowSVG(r){
+  return '<g transform="rotate('+r+' 50 50)"><line x1="50" y1="80" x2="50" y2="30" stroke="#2b3440" stroke-width="6.5" stroke-linecap="round"/><polygon points="50,16 39,36 61,36" fill="#2b3440"/></g>';
+}
+function posSVG(d){
+  var P={TL:[33,33],TR:[67,33],BL:[33,67],BR:[67,67]}, s='';
+  for(var key in P){ s+='<circle cx="'+P[key][0]+'" cy="'+P[key][1]+'" r="12" fill="none" stroke="#e1dcd0" stroke-width="3"/>'; }
+  for(var i=0;i<d.length;i++){ var p=P[d[i]]; s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#2b3440"/>'; }
+  return s;
+}
+
+function matrixHTML(grid,hi){
+  var s='<div class="matrix">';
+  for(var i=0;i<grid.length;i++){
+    var cls='mcell'; if(grid[i]&&grid[i].k==='q') cls+=' qc'; if(hi===i) cls+=' hi';
+    s+='<div class="'+cls+'">'+cellSVG(grid[i])+'</div>';
+  }
+  return s+'</div>';
+}
+
+function cardSVG(c,small,hi){
+  var cls='pcard'+(small?' opt-c':'');
+  if(c.down){
+    var inner='<rect x="2" y="2" width="66" height="96" rx="8" fill="#1F2433" stroke="#1F2433"/>'
+      +'<rect x="8" y="8" width="54" height="84" rx="5" fill="none" stroke="#5b6478" stroke-width="2"/>'
+      +'<path d="M14 14 L56 86 M56 14 L14 86 M35 10 L35 90 M10 50 L60 50" stroke="#3a4257" stroke-width="2"/>';
+    return '<svg class="'+cls+'" viewBox="0 0 70 100">'+inner+'</svg>';
+  }
+  var suit={S:'\u2660',H:'\u2665',D:'\u2666',C:'\u2663'}[c.s];
+  var col=(c.s==='H'||c.s==='D')?'#C0392B':'#1F2433';
+  var val=(c.v===1)?'A':(''+c.v);
+  return '<svg class="'+cls+(hi?' hicard':'')+'" viewBox="0 0 70 100">'
+    +'<rect x="2" y="2" width="66" height="96" rx="8" fill="#fff" stroke="#d9d4c9" stroke-width="1.5"/>'
+    +'<text x="11" y="20" font-family="DM Sans,sans-serif" font-weight="700" font-size="15" fill="'+col+'">'+val+'</text>'
+    +'<text x="11" y="33" font-size="13" fill="'+col+'">'+suit+'</text>'
+    +'<text x="35" y="58" text-anchor="middle" dominant-baseline="middle" font-size="34" fill="'+col+'">'+suit+'</text>'
+    +'<g transform="rotate(180 35 50)"><text x="11" y="20" font-family="DM Sans,sans-serif" font-weight="700" font-size="15" fill="'+col+'">'+val+'</text>'
+    +'<text x="11" y="33" font-size="13" fill="'+col+'">'+suit+'</text></g></svg>';
+}
+function layoutHTML(layout){
+  var s='<div class="cardgrid">';
+  for(var r=0;r<layout.length;r++){
+    s+='<div class="cardrow">';
+    for(var c=0;c<layout[r].length;c++){
+      var card=layout[r][c];
+      if(card.hi) s+='<div class="hiwrap">'+cardSVG(card,false,true)+'</div>';
+      else s+=cardSVG(card,false,false);
+    }
+    s+='</div>';
+  }
+  return s+'</div>';
+}
+
+function carreHTML(q,sol){
+  var s='<div class="carre">';
+  if(q.base) s+='<div class="baseline">Base : '+q.base.join(' &middot; ')+'</div>';
+  for(var r=0;r<q.rows.length;r++){
+    s+='<div class="crow"><div class="cdigits">';
+    for(var d=0;d<q.rows[r].length;d++) s+='<div class="cdig">'+q.rows[r][d]+'</div>';
+    s+='</div><div class="cclue">'+q.clues[r]+'</div></div>';
+  }
+  s+='<div class="arrowdown">↓ séquence à trouver ↓</div><div class="csol">';
+  var L=q.rows[0].length;
+  for(var b=0;b<L;b++){
+    if(sol) s+='<div class="csolbox fill">'+sol[b]+'</div>';
+    else s+='<div class="csolbox"></div>';
+  }
+  return s+'</div></div>';
+}
+
+function framesHTML(frames){
+  var s='<div class="frames">';
+  for(var i=0;i<frames.length;i++){
+    var f=frames[i], rev=f&&f._reveal;
+    s+='<div class="frame'+(rev?' rev':'')+'">'+cellSVG(f)+'</div>';
+    if(i<frames.length-1) s+='<span class="fsep">→</span>';
+  }
+  return s+'</div>';
+}
+function seqHTML(seq){
+  var s='<div class="seqbox">';
+  for(var i=0;i<seq.length;i++){
+    var qq=(seq[i]==='?');
+    s+='<div class="seqterm'+(qq?' qterm':'')+'">'+seq[i]+'</div>';
+    if(i<seq.length-1) s+='<span class="fsep">,</span>';
+  }
+  return s+'</div>';
+}
+
+function renderStem(q){
+  if(q.kind==='matrix')  return matrixHTML(q.grid,-1);
+  if(q.kind
+==='cards')   return layoutHTML(q.layout);
+  if(q.kind==='carre')   return carreHTML(q,null);
+  if(q.kind==='series-g')return framesHTML(q.frames);
+  if(q.kind==='series-n')return seqHTML(q.seq);
+  return '';
+}
+function isTextOpt(q){ return q.kind==='carre'||q.kind==='series-n'; }
+function optContent(q,o){
+  if(q.kind==='matrix'||q.kind==='series-g') return '<div class="optcell">'+cellSVG(o)+'</div>';
+  if(q.kind==='cards') return cardSVG(o,true,false);
+  return '<span>'+o+'</span>';
+}
+function questionPrompt(q){
+  if(q.kind==='matrix')   return 'Quelle figure complète logiquement la matrice ?';
+  if(q.kind==='cards')    return 'Quelle est la valeur et la couleur de la carte cachée ?';
+  if(q.kind==='carre')    return 'Quelle séquence de chiffres respecte tous les indices ?';
+  if(q.kind==='series-g') return 'Quelle figure continue la série ?';
+  if(q.kind==='series-n') return 'Quel terme continue la série ?';
+  return '';
+}
+function renderExample(ex){
+  if(ex.kind==='matrix')   return matrixHTML(ex.grid,ex.hi);
+  if(ex.kind==='cards')    return layoutHTML(ex.layout);
+  if(ex.kind==='carre')    return carreHTML(ex,ex.sol);
+  if(ex.kind==='series-g') return framesHTML(ex.frames);
+  return '';
+}
+
+/* ============ NAVIGATION ============ */
+function qNumberOf(idx){ var n=0; for(var i=0;i<=idx;i++){ if(STEPS[i].q!==undefined) n++; } return n; }
+function showStep(){
+  if(cur>=STEPS.length){ showResults(); return; }
+  var st=STEPS[cur];
+  if(st.intro!==undefined) renderIntro(st.intro);
+  else renderQuestion(st.q);
+}
+function next(){ cur++; showStep(); }
+
+/* ============ ÉCRAN INTRO ============ */
+function renderIntro(ti){
+  var it=INTROS[ti], col=COL[it.t];
+  var s='<div class="card" style="padding:0;overflow:hidden">';
+  s+='<div class="intro-banner" style="background:'+col+'"><div class="tag">'+it.tag+'</div><h2>'+it.title+'</h2></div>';
+  s+='<div style="padding:22px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:8px">Rappel des principes de base</div>';
+  s+='<ul class="principle">';
+  for(var i=0;i<it.principle.length;i++){
+    var p=it.principle[i], c0=p.charAt(0);
+    if(p.indexOf('<u>')>=0){ s+='<li class="head">'+p+'</li>'; }
+    else if(c0==='<'||c0==='\u00ab'){
+      s+='<li class="fam" style="position:relative;padding-left:20px"><span style="position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:99px;background:'+col+'"></span>'+p+'</li>';
+    } else { s+='<li class="lead">'+p+'</li>'; }
+  }
+  s+='</ul>';
+  s+='<div class="example-box"><div class="exlab">Exemple résolu</div><div style="display:flex;justify-content:center">'+renderExample(it.ex)+'</div><div class="example-note">'+it.exnote+'</div></div>';
+  s+='<button class="btn block" style="margin-top:18px;background:'+col+'" onclick="next()">Commencer les questions →</button>';
+  s+='</div></div>';
+  el('s-intro').innerHTML=s;
+  showScreen('s-intro');
+}
+
+/* ============ ÉCRAN QUESTION ============ */
+function renderQuestion(qi){
+  answered=false;
+  var q=QUESTIONS[qi], th=THEME[q.th], col=COL[th.k], coll=COLL[th.k];
+  var qn=qNumberOf(cur);
+  el('prog-bar').style.width=((qn-1)/TOTAL*100)+'%';
+  el('prog-txt').textContent='Question '+qn+' / '+TOTAL;
+  el('prog-pct').textContent=Math.round((qn-1)/TOTAL*100)+' %';
+
+  var s='<div class="card">';
+  s+='<div class="qhead"><span class="chip" style="background:'+coll+';color:'+col+'">'+th.ic+'&nbsp; '+th.name+'</span><span class="lvl">'+q.lvl+'</span></div>';
+  s+='<div class="qtitle">'+questionPrompt(q)+'</div>';
+  s+='<div class="stem">'+renderStem(q)+'</div>';
+  s+='<div class="opts '+(isTextOpt(q)?'txt':'g4')+'" id="opts"></div>';
+  s+='<div class="fb" id="fb"></div>';
+  s+='<button class="btn block nxt" id="nxt" onclick="next()" style="background:'+col+'">Continuer →</button>';
+  s+='</div>';
+  el('s-question').innerHTML=s;
+
+  var ow=el('opts');
+  for(var i=0;i<q.opts.length;i++){
+    var b=document.createElement('button');
+    b.className='opt'+(isTextOpt(q)?' txtopt':'');
+    b.innerHTML='<span class="ltr">'+(i+1)+'</span><span class="ocontent">'+optContent(q,q.opts[i])+'</span>';
+    (function(idx,btn){ btn.onclick=function(){ selOpt(idx,btn); }; })(i,b);
+    ow.appendChild(b);
+  }
+  showScreen('s-question');
+}
+function selOpt(i,btn){
+  if(answered) return; answered=true;
+  var st=STEPS[cur], q=QUESTIONS[st.q];
+  var btns=document.querySelectorAll('#opts .opt');
+  for(var j=0;j<btns.length;j++) btns[j].disabled=true;
+  var ok=(i===q.a);
+  if(ok){ btn.classList.add('ok'); score++; themeScores[q.th]++; }
+  else{ btn.classList.add('ko'); btns[q.a].classList.add('show-ok'); }
+  var fb=el('fb');
+  fb.className='fb on '+(ok?'ok':'ko');
+  fb.innerHTML='<span class="ttl">'+(ok?'\u2705 Bonne r\u00e9ponse':'\u274c R\u00e9ponse incorrecte')+'</span>'+q.e;
+  el('nxt').classList.add('on');
+  var qn=qNumberOf(cur);
+  el('prog-bar').style.width=(qn/TOTAL*100)+'%';
+  el('prog-pct').textContent=Math.round(qn/TOTAL*100)+' %';
+}
+
+/* ============ RÉSULTATS ============ */
+function gradeCol(p){ return p>=80?'var(--ok)':(p>=55?'var(--cre)':'var(--ko)'); }
+function showResults(){
+  var pct=Math.round(score/TOTAL*100), verdict;
+  if(pct>=80) verdict='Excellent niveau — vous ma\u00eetrisez les m\u00e9canismes de base. Entra\u00eenez-vous d\u00e9sormais avec des s\u00e9ries chronom\u00e9tr\u00e9es.';
+  else if(pct>=55) verdict='Bon travail — quelques th\u00e8mes restent \u00e0 consolider. Revoyez les rappels des familles concern\u00e9es.';
+  else verdict='Reprenez chaque rappel de m\u00e9thode avant de refaire les exercices : ces tests se travaillent et les progr\u00e8s sont rapides.';
+  var s='<div class="card"><div class="score-big"><div class="pct" style="color:'+gradeCol(pct)+'">'+pct+'%</div><div class="frac">'+score+' / '+TOTAL+' bonnes r\u00e9ponses &middot; '+appName+'</div></div>';
+  s+='<div class="verdict">'+verdict+'</div><div class="thm">';
+  for(var t=0;t<4;t++){
+    var th=THEME[t], col=COL[th.k], sc=themeScores[t], w=Math.round(sc/5*100);
+    s+='<div class="thm-row"><div class="thm-ic" style="background:'+col+'">'+th.ic+'</div><div class="thm-main"><div class="thm-name"><span>'+th.name+'</span><span>'+sc+'/5</span></div><div class="thm-track"><div class="thm-fill" style="width:'+w+'%;background:'+col+'"></div></div></div></div>';
+  }
+  s+='</div>';
+  s+='<button class="btn block" onclick="sendEmail()">\u2709\ufe0f Envoyer mes r\u00e9sultats au formateur</button>';
+  s+='<button class="btn block ghost" style="margin-top:10px" onclick="restart()">\u21ba Recommencer</button>';
+  s+='<div class="footer">R\u00e9sultats transmis \u00e0 <b>'+EMAIL+'</b><br>D\'apr\u00e8s <b>Tests psychotechniques</b>, B. Myers (Dunod) — entra\u00eenement GRETA / ATRIUM.</div></div>';
+  el('s-results').innerHTML=s;
+  showScreen('s-results');
+}
+function sendEmail(){
+  var pct=Math.round(score/TOTAL*100);
+  var L=['R\u00e9sultats — Quiz Tests psychotechniques','',
+    'Apprenant : '+appName,
+    'Score global : '+score+'/'+TOTAL+' ('+pct+'%)','',
+    'D\u00e9tail par th\u00e8me :',
+    '- Les Matrices : '+themeScores[0]+'/5',
+    '- Les Cartes \u00e0 jouer : '+themeScores[1]+'/5',
+    '- Les Carr\u00e9s logiques : '+themeScores[2]+'/5',
+    '- Les S\u00e9ries : '+themeScores[3]+'/5',''];
+  window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Quiz Psychotech] '+appName+' \u2013 '+pct+'%')+'&body='+encodeURIComponent(L.join('\n'));
+}
+function restart(){ score=0; themeScores=[0,0,0,0]; cur=0; renderHome(); el('inp-name').value=appName; showScreen('s-home'); }
+
+/* ============ ACCUEIL + INIT ============ */
+function tryStart(){
+  var n=el('inp-name').value.trim();
+  if(n.length<2){ el('name-err').style.display='block'; el('inp-name').focus(); return; }
+  el('name-err').style.display='none';
+  appName=n; score=0; themeScores=[0,0,0,0]; cur=0; showStep();
+}
+function renderHome(){
+  var s='<div class="card"><div class="home-hero">';
+  s+='<h2 class="serif" style="font-size:25px">Pr\u00eat\u00b7e \u00e0 vous entra\u00eener\u00a0?</h2>';
+  s+='<p style="color:var(--ink2);font-size:15.5px;margin:11px auto 0;max-width:540px">20 questions r\u00e9parties en 4 th\u00e8mes, du niveau <b>d\u00e9butant</b> au niveau <b>moyen</b>. Chaque th\u00e8me commence par un <b>rappel de m\u00e9thode</b> et un <b>exemple r\u00e9solu</b>. Apr\u00e8s chaque r\u00e9ponse, une explication d\u00e9taill\u00e9e vous est propos\u00e9e.</p></div>';
+  s+='<div class="badges">';
+  for(var t=0;t<4;t++){ var th=THEME[t]; s+='<span class="badge"><span class="dot" style="background:'+COL[th.k]+'"></span>'+th.name.replace('Les ','')+' &middot; 5</span>'; }
+  s+='</div>';
+  s+='<div class="field"><label for="inp-name">Votre pr\u00e9nom et nom</label><input id="inp-name" type="text" placeholder="ex. Marie Dupont" autocomplete="name" onkeydown="if(event.key===\'Enter\')tryStart()"><div class="err" id="name-err">Merci d\'indiquer votre nom pour continuer.</div></div>';
+  s+='<button class="btn block" style="margin-top:14px" onclick="tryStart()">Commencer le quiz →</button>';
+  s+='<div class="note">\u23f1\ufe0f Aucune limite de temps &middot; Vos r\u00e9sultats seront envoy\u00e9s \u00e0 votre formateur en fin de quiz.</div></div>';
+  el('s-home').innerHTML=s;
+}
+renderHome();
+showScreen('s-home');
+</script>
+</body>
+</html>
